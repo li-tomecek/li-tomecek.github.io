@@ -21,26 +21,28 @@ const SITE = {
   // header: false keeps a link out of the top bar.
   // For email, change the address in BOTH places (url and text).
   links: [
-    { label: "Email",    url: "mailto:NEW-EMAIL@example.com", text: "NEW-EMAIL@example.com" },
-    { label: "GitHub",   url: "https://github.com/li-tomecek" },
+    { label: "Email",    url: "mailto:tomecek.liana@gmail.com", text: "tomecek.liana@gmail.com" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/liana-tomecek" },
+    { label: "GitHub",   url: "https://github.com/li-tomecek", header: false},
     { label: "itch.io",  url: "https://tomefaire.itch.io/", header: false }
   ],
 
   about: {
-    // Put a photo in the media folder and write its path here,
-    // e.g. "media/me.jpg". Leave it as "" to show your initials instead.
-    photo: "",
+ 
+    photo: "media/about-me/liana-pfp.png",
+    photoZoom: 1.4,          // 1 = no zoom, 1.5 = 50% closer
+    photoFocus: "50% 30%",   // the point to zoom toward: "left% top%"
 
-    // Each string is one paragraph. Add one about the games you love!
     intro: [
-      "I am a current Game Development student at Bow Valley College, with a BSc in Computer Science.",
-      "I am currently practicing with Unreal Engine, Unity, and Maya."
+      "Hi, I'm Liana! I'm a game programmer, a recent graduate of Bow Valley College's Advanced Game Development program. I am currently a junior at Double Rex Studios, where I've spent the past year working alongside a small indie team.",
+      "I most enjoy gameplay programming and systems design, especially for turn-based RPGs. As a huge Fire Emblem fan, I love digging into how games approach combat and progression, and putting new programming patterns into practice."
+      /*,"Outside of games, you'll find me crocheting, reading, or playing Magic: The Gathering with friends."*/
     ],
 
     education: [
-      { school: "Bow Valley College", detail: "Game Development (in progress)" },
-      { school: "University", detail: "BSc, Computer Science" }
+      { school: "University of Calgary", detail: "BSc, Computer Science" },
+      { school: "Bow Valley College", detail: "Diploma, Advanced Game Development" }
+      
     ]
   },
 
@@ -57,30 +59,11 @@ const SITE = {
      ------------------------------------------------------------------- */
   projects: [
     {
-      title: "Unity Roguelike",
-      featured: true,
-      show: true,
-      tags: ["Unity", "C#", "Solo", "AI"],
-      summary: "An endless party-based roguelike with tiered enemy AI.",
-      description: [
-        "A solo term project to practice scripting in Unity. Progress through as many rooms as you can in this endless roguelike, upgrading your party members' skills and levels along the way.",
-        "Enemies are separated into difficulty groups, where more challenging enemies will have increased stats, better skills, and \"smarter\" AI decision-making. See the README on GitHub for more information."
-      ],
-      links: [
-        { label: "View on GitHub", url: "https://github.com/li-tomecek/Roguelike3D" }
-      ],
-      media: [
-        { type: "video", src: "media/roguelike/roguelike-initiate-combat.mp4", alt: "Starting a combat encounter" },
-        { type: "video", src: "media/roguelike/roguelike-combat-sequence.mp4", alt: "A combat sequence" },
-        { type: "image", src: "media/roguelike/roguelike-rewards.jpg", alt: "Reward options after a room" }
-      ]
-    },
-    {
       title: "Spell Masters",
       featured: true,
       show: true,
-      tags: ["C#", "Solo", "Design patterns", "UI"],
-      summary: "A magical rock-paper-scissors battle against an AI opponent.",
+      tags: ["Unity 6", "C#", "Solo"],
+      summary: "",
       description: [
         "A magical rock-paper-scissors battle created as a solo term project. This project was used to practice programming design patterns, as well as UI design.",
         "In the preparation phase, choose which spells you would like to use and apply any cards to your sigils for additional effects! You and your opposing AI will simultaneously reveal your chosen spells in the resolution phase."
@@ -98,11 +81,11 @@ const SITE = {
       title: "Al Carpone",
       featured: true,
       show: true,
-      tags: ["C++", "OpenGL", "Team of 5", "Gameplay"],
-      summary: "Rob the bank, upgrade your car, and outrun the police.",
+      tags: ["C++", "OpenGL", "Team"],
+      summary: "",
       description: [
         "A university driving game term project developed in C++ with OpenGL as a team of five. Rob the city bank, upgrade your car at garages, and avoid the police to escape town!",
-        "My role in development mainly involved game logic, including the implementation of usable items as well as enemy patrolling and detection."
+        "My role in development mainly involved game logic, enemy patrol and detection systems, as well as player power-ups."
       ],
       links: [
         { label: "View on GitHub", url: "https://github.com/sebastiancollard/Al-Carpone" },
@@ -116,10 +99,29 @@ const SITE = {
       ]
     },
     {
+      title: "Unity Roguelike",
+      featured: true,
+      show: true,
+      tags: ["Unity 6", "C#", "Solo"],
+      summary: "",
+      description: [
+        "A solo term-project with a focus on developing and tuning turn-based enemy AI. Progress through as many rooms as you can in this endless roguelike, upgrading your party members' skills and levels along the way.",
+        "I Designed a flexible enemy AI system supporting different enemy playstyles, difficulty progression, and varied encounters. See the README on GitHub for more information."
+      ],
+      links: [
+        { label: "View on GitHub", url: "https://github.com/li-tomecek/Roguelike3D" }
+      ],
+      media: [
+        { type: "video", src: "media/roguelike/roguelike-initiate-combat.mp4", alt: "Starting a combat encounter" },
+        { type: "video", src: "media/roguelike/roguelike-combat-sequence.mp4", alt: "A combat sequence" },
+        { type: "image", src: "media/roguelike/roguelike-rewards.jpg", alt: "Reward options after a room" }
+      ]
+    },
+    {
       title: "Robot Runner",
       featured: false,
       show: true,
-      tags: ["Unreal", "Team of 3", "AI"],
+      tags: ["Unreal 4", "Team"],
       summary: "An endless runner whose AI Director adjusts the difficulty.",
       description: [
         "A small-scale Unreal Engine university project designed to implement learned AI techniques. Robot Runner uses the AI Director concept to dynamically adjust the difficulty of this endless runner.",
@@ -142,9 +144,9 @@ const SITE = {
     {
       title: "Game Jam Projects",
       show: true,
-      tags: ["Game jam", "Team", "Programmer"],
+      tags: ["Unity 6", "C#", "Team", "Programmer"],
       description: [
-        "A series of micro-games playable or downloadable on itch.io. These were completed over the span of several days in groups of two to four. For each, I took the role of programmer."
+        "A series of micro-games playable or downloadable on itch.io.  Each was completed over the span of several days in groups of two to four, in which I took a programming role."
       ],
       links: [ { label: "Play on itch.io", url: "https://tomefaire.itch.io/" } ],
       media: [
@@ -155,7 +157,7 @@ const SITE = {
     {
       title: "The Acolyte",
       show: true,
-      tags: ["3D art", "ZBrush", "Maya", "Substance Painter"],
+      tags: ["ZBrush", "Maya", "Substance Painter"],
       description: [
         "An original character modeled in ZBrush, retopologized in Maya, and painted in Substance Painter. The Acolyte is a gargoyle of a gothic cathedral turned into a living protector of its crypts.",
         "This was created as a course project and is my first time using this pipeline. Retopology took the model from over 9 million tris to 40 thousand."

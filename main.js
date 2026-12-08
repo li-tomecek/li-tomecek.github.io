@@ -26,7 +26,8 @@
   const about = SITE.about;
   const initials = SITE.name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   $("photo").innerHTML = about.photo
-    ? `<img class="photo" src="${esc(about.photo)}" alt="Photo of ${esc(SITE.name)}">`
+    ? `<div class="photo"><img src="${esc(about.photo)}" alt="Photo of ${esc(SITE.name)}"
+         style="object-position:${esc(about.photoFocus || "50% 50%")};transform-origin:${esc(about.photoFocus || "50% 50%")};transform:scale(${Number(about.photoZoom) || 1})"></div>`
     : `<div class="photo" aria-hidden="true">${esc(initials)}</div>`;
   $("intro").innerHTML = about.intro.map((p) => `<p>${esc(p)}</p>`).join("");
   $("education").innerHTML = about.education
