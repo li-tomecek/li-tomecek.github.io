@@ -1,652 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liana Tomecek ~ Digital Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-    <style>
-        /* Global Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        body {
-            line-height: 1.6;
-            color: #333;
-            font-family: 'Inter', sans-serif;
-        }
-        h1, h2, h3 {
-            color: #333;
-            font-family: 'Poppins', sans-serif;
-        }
-        p {
-            font-family: 'Inter', sans-serif;
-        }
-        a {
-            color: #007acc;
-            font-family: 'Inter', sans-serif;
-            text-decoration: none;
-        }
-        
-        /*------------------ Header Section----------------------- */
-        header {
-            background: #1f3f49; /* Deep Teal */
-            color: #fff; /* White text */
-            padding: 1em 1em;
-            font-size: 1.5em;
-        }
-    
-        header h1 {
-            color: #fff; /* White text */ 
-            font-size: 1.9em;
-            text-align: center;
-        }
-
-        header h2 {
-            color: #fff; /* White text */ 
-            font-size: 1.2em;
-            margin-top: 0.5em;
-            text-align: center;
-        }
-
-        /* contect info in header space */
-        .header-contact-info {
-            margin-right: auto; /* Push the contact info to the right */
-            margin-left: 1em; /* Add space between the email and the header edge */
-            color: #fff;
-            font-size: 0.55em;
-            text-align: right;
-        }
-        
-        header a {
-            color: #fff; /* Ensure email link is white */
-            text-decoration: underline;
-        }
-
-        /*header p {
-            margin-top: 0.5em;
-            font-size: 1.2em;
-            text-align: center;
-        }*/
-        
-        /* -----------------About Section----------------------- */
-        .about {
-            padding: 2em;
-            text-align: center;
-        }
-        
-        .about h2 {
-            font-size: 1.7em;
-            margin-bottom: 0.5em;
-        }
-
-        .about h1 {
-            font-size: 2em;
-            margin-bottom: 0.5em;
-        }
-        
-        /* ---------------Portfolio Section ----------------------*/
-        .portfolio-category {
-            padding: 2em;
-            background: #fdfaf0; /* Light Cream */
-            color: #333333; /* Dark Charcoal */
-            margin-inline: auto;
-            max-width: 2000px;
-        }
-        
-        .portfolio-category h2 {
-            font-size: 1.9em;
-            text-align: center;
-            margin-bottom: 0.5em;
-            text-decoration: underline;
-
-        }
-
-        /* Autosize elements in grid*/
-        .portfolio-grid {
-            display: grid;
-            gap: 2em;
-            grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
-        }
-
-        /* Max 2 columns per row in grid */
-        .portfolio-grid-2max {
-            display: grid;
-            gap: 2.5em;
-            justify-content: center;
-            /* max 2 columns, auto-collapse */
-            grid-template-columns: repeat(auto-fit, minmax(35%, 42%));
-        }
-
-        .portfolio-item {
-            background: #fff;
-            padding: 2rem;
-            border: 1px solid #e5e5e5;
-            border-radius: 6px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            text-align: center;
-        }
-        .portfolio-item h3 {
-            font-size: 1.9em;
-            margin-bottom: 0.5rem;     /* Space below h3 */
-            margin: 0;                  /* Remove bottom margin */
-            margin-top: 0.35em;         /* Attempt to align this at the top im losing my mind*/
-            text-align: center;
-        }
-        /* contains the images and descriptions for each item */
-        .content-wrapper {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;    /* Content it pushed to top */
-            align-items: center;            /* Center content horizontally */
-            flex-grow: 1;                   /* Allow this wrapper to take remaining space */
-            width: 100%;                    /* Ensure it takes full width */
-            text-align: left;
-            margin-top: 1em;
-        }
-        
-        .card-links {
-            margin-top: auto;
-            display: flex;
-            gap: 0.15rem;
-            flex-direction: column;
-            text-align: center;
-        }
-
-        
-        /* Image & Video Container */
-        .image-container{
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin: 1.25em 0;
-            width: 100%;
-        }
-        .image-container img,
-        .image-container video {
-            width: 100%;
-            height: auto;
-            max-width: 750px;
-        }
-
-        /* For displaying three images horizontally*/
-        .image-row-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.25rem;
-        }
-
-        .image-row-3 img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 9/16;
-            object-fit: cover;
-        }
-
-
-        .portfolio-item:hover {
-            transform: scale(1.015);
-        }
-
-        /*.image-container img:hover {
-             transform: scale(1.20);    
-        }*/
-        
-        /* -------------------Contact Section -----------------------*/
-        .contact {
-            background: #333;
-            color: #fff;
-            padding: 2em;
-            text-align: center;
-        }
-        
-        .contact a {
-            color: #fff;
-            margin: 0 0.5em;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 1em;
-            background: #007acc;
-            color: #fff;
-        }
-
-        /* ----------------Modal styles --------------------*/
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 100;               /* Show on top of other elements */
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;             /* Enable scroll if needed */
-            background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent background */
-            align-items: center;        /* Centers vertically */
-            justify-content: center;    /* Centers horizontally */
-        }
-        
-        .modal-content {
-            margin: auto;
-            display: block;
-            max-width: 85vw; /* Limit width to 90% of viewport */
-            max-height: 85vh; /* Limit height to 90% of viewport */
-            width: auto;
-            height: auto;
-            border-radius: 8px;
-            object-fit: contain;
-        }
-        
-        /* Close button */
-        .close {
-            position: absolute;
-            top: 20px;
-            right: 35px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        
-        .close:hover,
-        .close:focus {
-            color: #bbb;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-            }
-            .portfolio-grid-2max {
-                grid-template-columns: 1fr;
-            }
-            .portfolio-item {
-                padding: 1em;    /* padding on phone screens is too big - media ends up way too small*/
-            }
-
-            .portfolio-category {
-                padding: 1em;    /*same as above*/
-                margin-left: 0;
-                margin-right: 0;
-            }
-            
-            .image-row-3 {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .portfolio-grid-2max {
-                /* Increase the padding around the whole container on large screens */
-                padding: 3rem; 
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liana Tomecek, Portfolio</title>
+  <meta name="claude:search" content="A game programmer's portfolio website with an about section, featured game projects with gameplay videos and galleries, smaller projects, and contact links. Clean white and deep teal design, like a personal developer showcase.">
+  <meta name="description" content="Portfolio of Liana Tomecek, game programmer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!--
+    You shouldn't need to edit this file.
+    All the text, projects and links live in content.js.
+  -->
 
-    <!-- Header Section -->
-    <header>
-        <h1>Liana Tomecek</h1>
-        <h2>Digital Portfolio</h2>
-        <div class="header-contact-info">
-            <p>Email: <a href="mailto:liana.tomecek@gmail.com">liana.tomecek@gmail.com</a></p>
-            <p>Phone: (403) 616-8084</p>
-        </div>
-    </header>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <h2>About Me</h2>
-        <p>I am a current Game Develeopment student at Bow Valley College, with a
-           BSc in Computer Science.<br />
-           I am currently practicing with Unreal Engine, Unity, and Maya.
-        </p>
-    </section>
-
-    <!-- Portfolio Sections -->
-    <!-- GAMES -->
-    <section class="portfolio-category" id="Games">
-        <h2>Games</h2>
-        <div class="portfolio-grid-2max">
-            
-            <!-- AL CARPONE -->
-            <div class="portfolio-item">
-                <h3>Al Carpone</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <video width="455" controls muted>
-                          <source src="./embeds/al-carpone-chase.mp4" type="video/mp4">
-                        </video>
-                        <video width="455" controls muted>
-                          <source src="./embeds/al-carpone-disguise.mp4" type="video/mp4">
-                        </video> 
-                    </div>
-                    <p>A university driving game term-project developed in C++ with OpenGL as a team of five. Rob the city bank, upgrade your car at garages, and avoid the police to escape town! <br />
-                        My role in development mainly involved game logic, including the implementation of usable items as well as enemy patrolling and detection. 
-                        <br><br>
-                    </p>
-                    <div class="card-links">
-                        <a href="https://github.com/sebastiancollard/Al-Carpone">View project on GitHub</a><br>
-                        <a href="https://www.youtube.com/watch?v=XYE0egtQ99s&feature=youtu.be&ab_channel=DISPLACE">Al Carpone ~ Full Demo Video</a> 
-                    </div>
-                </div>
-            </div>
-            
-            <!-- ROBOT -->
-            <div class="portfolio-item">
-                <h3>Robot Runner</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="https://github.com/raboull/Director_AI_Game/assets/60552485/2e49166e-f27e-43ec-af2f-98454a4336e6" alt="Robot Runner GIF">
-                    </div>
-                    <p>A small-scale Unreal Engine university project designed to implement learned AI techniques. Robot Runner uses the AI Director concept to dynamically adjust the difficulty of this endless runner.<br /><br />
-                        Developed as a team of three, where each member took an active role in the entire design and implementation process. Using in-game parameters such as player health, a simple mathematical model is used to calculate the game's "intensity". 
-                        The difficulty is raised if this intensty remains low and is lowered after spikes of high intensity.
-                        <br><br>
-                    </p>
-                    <div class="card-links">
-                        <a href="https://github.com/raboull/Director_AI_Game">View project on GitHub</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TODO: Spell Masters -->
-            <div class="portfolio-item">
-                <h3>Spell Masters</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="./embeds/SpellMasters_01.png" alt="SpellMasters Gameplay">
-                        <video width="455" controls muted>
-                          <source src="./embeds/SpellMasters_Gameplay.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <p>A magical rock-paper-scissors battle created as a solo term project. 
-                        This project was used to practice programming design patters, as well as UI design.<br /><br />
-                        In the preparation phase, choose which spells you would like to use and apply any cards to your sigils for additional effects! 
-                        You and your opposing AI will simultaneously reveal your chosen spells in the resolution phase.
-                        <br><br>
-                    </p>
-                    <div class="card-links">
-                       <a href="https://github.com/li-tomecek/Programming3_TermProject_LianaT.git">View project on GitHub</a><br>
-                    </div>
-                </div>
-            </div>
-
-            
-            <!-- TODO: Unity Roguelike -->
-            <div class="portfolio-item">
-                <h3>Unity Roguelike</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="./embeds/Rogue_InitiateCombat_HighQual.gif" alt="Robot Runner GIF">
-                        <img src="./embeds/Rogue_CombatSequence.gif" alt="Robot Runner GIF">
-                    </div>
-                    <p> A solo term project to practice scripting in Unity.<br>
-                        Progress through as many rooms as you can in this endless roguelike, upgrading your party members' skills and levels along the way.  <br />
-                        Enemies are separated into difficulty groups, where more challenging enemies will have increased stats, better skills, and "smarter" AI decision-making. <br><br>
-                        See the README on the GitHub Page for more information.
-                        <br><br>
-                    </p>
-                    <div class="card-links">
-                        <a href="https://github.com/li-tomecek/Roguelike3D.git">View project on GitHub</a><br> 
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </section>
-    
-    <!-- ONGOING 
-    <section class="portfolio-category" id="Ongoing Projects">
-        <h2>Ongoing Projects</h2>
-        <div class="portfolio-grid">
-            
-            UNREAL GAME
-            <div class="portfolio-item">
-                <h3>Unreal "RPG Roguelike"</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="./embeds/unreal-gif.gif" alt="Ongoing Unreal Project Image 1">
-                    </div>
-                    <p>
-                        A personal project intended to familiarize myself with Unreal Engine and visual scripting with blueprints. <br />
-                        Building on the intended concept of 'Apex of the Arcane', the player will control a cast of characters with RPG-inspired classes as they traverse through a series or rooms, each beginning with a turn-based battle.
-                        Cleared rooms will then reward players with additional bonuses such as permanent stat buffs, new abilities, or upgrades to existing abilities.<br />
-                        As of now, the focus of development has been on creating a basic combat sequence with a unique action for each class type, a 'BP' management system for casting spells and taking actions,
-                        as well as developing a base for the enemies' AI model for action and target selection.
-                        Next steps involve asset creation and animations for both characters and environment, the addition of enemy types, and level switching as the player progresses through rooms.
-                        Units are assigned bright colours for debugging purposes.
-                    </p>
-                </div>
-            </div>
-            
-            UNITY GAME
-            <div class="portfolio-item">
-                <h3>Apex of the Arcane</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="https://github.com/li-tomecek/MementosCrawler/assets/60552485/389d9454-9dd1-4862-a1e1-f5046297c9f7" alt="Ongoing Unreal Project Image 1">
-                    </div>
-                    <p> 
-                        A personal project and first look at Unity and C# scripting. <br />
-                        The player will control a cast of wizards as they traverse through a series of rooms in an arcane tower, each containing a turn-based strategy minigame. <br />
-                        At present, gameplay is limited to a basic combat sequence, with enemies mathematically modeling each of their combat options during their turn.
-                    </p>
-                     <a href="https://github.com/li-tomecek/MementosCrawler" target="_blank">View project on GitHub</a>
-                </div>
-            </div>
-            
-        </div>
-    </section> -->
-
-    <!-- ART & SMALLER  -->
-    <section class="portfolio-category" id="Other">
-        <h2> Art & Smaller Projects</h2>
-        <div class="portfolio-grid">
-
-             <!-- ToDo: GARGOYLE CHARACTER-->
-            <div class="portfolio-item">
-                <h3> The Acolyte </h3>
-                <div class="content-wrapper">
-                    <div class="image-container image-row-3">
-                        <img src="./embeds/Acolyte Screenshots/acolyte_maya_front.PNG" alt="Acolyte view 1">
-                        <img src="./embeds/Acolyte Screenshots/acolyte_maya_sode.PNG" alt="Acolyte view 2">
-                        <img src="./embeds/Acolyte Screenshots/acolyte_front_material_withbg_narrow.png" alt="Acolyte view 3">
-                    </div>
-                    <div class="image-container">
-                        <img src="./embeds/acolyte_all.png" alt="Solar System GIF">
-                    </div>
-                    <p>
-                        An original character modeled in ZBrush, retopologized in Maya, and painted in Substance Painter. The Acolyte is a gargoyle of a gothic cathedral turned into a living protector of its crypts.<br>
-                        <br>This was created as a course project and is my first time using this pipeline. Retopology took the model from over 9 million tris to 40 thousand.
-                        <br><br>
-                    </p>
-                    <div class="card-links">
-                        <a href="https://drive.google.com/drive/folders/1qJg5ciLfw2Jh3jX_xgKczPxVcO0BrYtf?usp=drive_link">Download Models or Maya file</a>                       
-                    </div>  
-                </div>
-            </div>
-
-             <!--ToDo: GameJam Projects-->
-            <div class="portfolio-item">
-                <h3> Game Jam Projects </h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                         <img src="./embeds/Hooked.PNG" alt="Hooked Nighttime Screencap">
-                        <img src="./embeds/Undertaker.PNG" alt="The Undertaker Screencap">
-                    </div>
-                    <p>
-                        A series of micro-games playable or downloadable on itch.io. <br />
-                        These were completed over the span of several days in groups of two to four. For each, I took the role of programmer.
-                        <br><br>
-                    </p>
-                    <div class="card-links">
-                        <a href="https://tomefaire.itch.io/">View Game Jam games on itch.io</a>                       
-                    </div>
-                </div>
-            </div>
-
-             <!--OPEN GL GRAPHICS-->
-            <div class="portfolio-item">
-                <h3> OpenGL Graphics Assignments </h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                         <img src="./embeds/453Assign3.gif" alt="B-Spline Curves GIF">
-                        <img src="./embeds/453Assign4.gif" alt="Solar System GIF">
-                    </div>
-                    <p>
-                        A few examples of Computer Graphics-related assignments completed in C++ with the OpenGL API. The first shows a small program built for displaying simple 2D and 3D Bezier and B-Spline curves. 
-                        The second shows a graphical model of part of our solar system - specifically the Sun, Moon, and Earth.
-                        <br><br>
-                    </p>  
-                </div>
-            </div>
-           
-            <!--CHESS ANIMATION  -->
-            <div class="portfolio-item">
-                <h3> Blender Animation Project</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <video width="455" controls muted>
-                          <source src="./embeds/assign2MP4.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <p>
-                        A short university animation project as a means to learn the basics of animation and blender. I try to implement some of the learned "12 Principles of Animation" such as squash & stretch. A pawn jumps in front of its queen to protect it from an opposing pawn.
-                    </p>  
-                </div>
-            </div>
-
-            <!--BLENDER JACK FROST
-            <div class="portfolio-item">
-                <h3> Low-Poly Character Models </h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                         <img src="./embeds/jackfrost-idle.gif" alt="character Image 1">
-                        <img src="./embeds/character_base_screenshot.png" alt="character Image 2">
-                    </div>
-                    <p>
-                        Low-poly models of Jack Frost (from the Shin Megami Tensei series) and a humanoid character base. These where made in order to further familiarize myself with Blender, and to use as placeholders for the above Unreal RPG Roguelike project.
-                    </p>  
-                </div>
-            </div>-->
-
-            <!--SELF-PORTRAIT
-            <div class="portfolio-item">
-                <h3>Mark-Making Self Portrait</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="https://github.com/li-tomecek/li-tomecek.github.io/blob/main/embeds/self-portrait.png?raw=true" alt="Self-Portrait">
-                    </div>
-                    <p>
-                       A self-portrait with the goal of representing shapes, light, and shadow without the use of hard outlines. Each cube uses a different pattern to descibe the value of light within.
-                    </p>  
-                </div>
-            </div>-->
-
-            <!--TWIGS DRAWING
-            <div class="portfolio-item">
-                <h3>Twigs Ink Drawing</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="https://github.com/li-tomecek/li-tomecek.github.io/blob/main/embeds/twigs-ink%20drawing.png?raw=true" alt="Ink Drawing Image">
-                    </div>
-                    <p>
-                       An ink drawing of twigs and broken branches to practice cross-hatching techniques.
-                    </p>  
-                </div>
-            </div>-->
-
-            <!--PERSPECTIVE DRAWING
-            <div class="portfolio-item">
-                <h3>Perspective Drawing</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="./embeds/perspective drawing_ exterior.png" alt="Perspective Drawing Image">
-                    </div>
-                    <p>
-                       A drawing of a temple (inspired by the 'Temple of Time' from The Legend of Zelda: Breath of the Wild) as a means to practice drawing in perspective.
-                    </p>  
-                </div>
-            </div>-->
-
-            <!--CROCHET
-            <div class="portfolio-item">
-                <h3>Crochet (Hobby)</h3>
-                <div class="content-wrapper">
-                    <div class="image-container">
-                        <img src="./embeds/kyogre-cropped.jpg" alt="Crochet Picture 1">
-                        <img src="./embeds/omen-cropped.jpg" alt="Crochet Picture 2">
-                    </div>
-                    <p>
-                       In my spare time, I enjoy making crochet projects such as these amigurumi.
-                    </p>  
-                </div>
-            </div>-->
-
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <h2 style="color: white"> Contact Me </h2>
-        <a href="mailto:liana.tomecek@gmail.com">Email</a> |
-        <a href="https://www.linkedin.com/in/liana-tomecek" target="_blank">LinkedIn</a>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <!--<p>&copy; 2024 Liana Tomecek. All Rights Reserved.</p>-->
-    </footer>
-
-
-     <!-- Modal for enlarged image -->
-    <div id="myModal" class="modal">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="img01">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><strong id="name"></strong><span id="role"></span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#more">More work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="contact-links" id="header-links"></div>
     </div>
+  </header>
 
-    <!-- JavaScript for Modal functionality -->
-    <script>
-        // Get modal elements
-        var modal = document.getElementById("myModal");
-        var modalImg = document.getElementById("img01");
-        var span = document.getElementsByClassName("close")[0];
+  <main id="top">
+    <section class="band" id="about">
+      <div class="wrap about">
+        <div id="photo"></div>
+        <div>
+          <h2>About me</h2>
+          <div id="intro"></div>
+        </div>
+        <aside class="about-side">
+          <div>
+            <h3>Education</h3>
+            <ul class="edu" id="education"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-        // Open modal when any image is clicked
-        document.querySelectorAll('.image-container img').forEach(img => {
-            img.onclick = function () {
-                modal.style.display = "flex";
-                modalImg.src = this.src; // Set modal image src to clicked image src
-            };
-        });
+    <section class="band" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Projects</h2>
+        </div>
+        <div class="featured" id="featured"></div>
+        <h3 class="sub-head" id="others-head">Other projects</h3>
+        <div class="grid" id="others"></div>
+      </div>
+    </section>
 
-        // Close modal on clicking the close button
-        span.onclick = function () {
-            modal.style.display = "none";
-        }
+    <section class="band" id="more">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>More work</h2>
+          <p>Game jams, 3D art and smaller experiments.</p>
+        </div>
+        <div class="grid" id="more-grid"></div>
+      </div>
+    </section>
+  </main>
 
-        // Close modal when clicking outside of the image
-        modal.onclick = function(event) {
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-        }
-    </script>
+  <footer class="site-footer band" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I'm always happy to talk about games, programming, or opportunities.</p>
+      <div class="contact-links" id="footer-links"></div>
+      <small id="copyright"></small>
+    </div>
+  </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button type="button" aria-label="Close">&times;</button>
+    <img alt="">
+  </div>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
