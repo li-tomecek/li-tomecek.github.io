@@ -58,8 +58,8 @@
     <article class="feature">
       ${mediaBlock(p.media)}
       <div>
-        ${tagList(p.tags)}
         <h3>${esc(p.title)}</h3>
+        ${tagList(p.tags)}
         ${p.summary ? `<p class="summary">${esc(p.summary)}</p>` : ""}
         ${paras(p.description)}
         ${links(p.links)}
@@ -70,8 +70,8 @@
     <article class="card">
       ${mediaBlock(p.media)}
       <div class="body">
-        ${tagList(p.tags)}
         <h3>${esc(p.title)}</h3>
+        ${tagList(p.tags)}
         ${paras(p.description)}
         ${links(p.links)}
       </div>

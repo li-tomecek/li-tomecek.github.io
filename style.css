@@ -106,19 +106,30 @@ img, video { display: block; max-width: 100%; }
 /* ---------- Featured projects ---------- */
 .featured { display: grid; gap: clamp(32px, 5vw, 64px); margin-bottom: clamp(40px, 6vw, 72px); }
 .feature { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 3.5vw, 48px); align-items: center; }
+/* Every other project puts its media on the right; the wide column moves with it */
+.feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .feature:nth-child(even) .media { order: 2; }
-.feature h3 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 8px; }
+/* Subtle divider between featured projects */
+.feature + .feature { position: relative; padding-top: clamp(32px, 5vw, 64px); }
+.feature + .feature::before {
+  content: ""; position: absolute; top: 0; left: 15%; right: 15%;
+  border-top: 1px solid var(--line);
+}
+.feature h3 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; }
 .feature .summary { color: var(--muted); font-size: 18px; margin-bottom: 14px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; }
 .links a { font-weight: 600; text-decoration: none; }
 .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 820px) {
-  .feature { grid-template-columns: 1fr; }
+  .feature, .feature:nth-child(even) { grid-template-columns: 1fr; }
   .feature:nth-child(even) .media { order: 0; }
 }
 
 /* ---------- Smaller project cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+/* 2 columns; 3 on wide screens once there are 3+ cards; 1 on phones */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (min-width: 1100px) { .grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
 .card {
   display: flex; flex-direction: column; gap: 14px;
   background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 18px;

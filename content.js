@@ -28,7 +28,7 @@ const SITE = {
   ],
 
   about: {
-    // Put a photo in the media folder and write its name here,
+    // Put a photo in the media folder and write its path here,
     // e.g. "media/me.jpg". Leave it as "" to show your initials instead.
     photo: "",
 
@@ -51,7 +51,9 @@ const SITE = {
      show: false     -> hidden, without deleting it
      tags            -> any words you like; add or remove freely
      media           -> { type: "video" or "image", src: "...", alt: "..." }
-                        the first one is the main picture
+                        the first one is the main picture. Keep each
+                        project's files in its own folder, e.g.
+                        media/roguelike/. Use lowercase names, no spaces.
      ------------------------------------------------------------------- */
   projects: [
     {
@@ -68,9 +70,9 @@ const SITE = {
         { label: "View on GitHub", url: "https://github.com/li-tomecek/Roguelike3D" }
       ],
       media: [
-        { type: "video", src: "media/roguelike-initiate-combat.mp4", alt: "Starting a combat encounter" },
-        { type: "video", src: "media/roguelike-combat-sequence.mp4", alt: "A combat sequence" },
-        { type: "image", src: "media/roguelike-rewards.jpg", alt: "Reward options after a room" }
+        { type: "video", src: "media/roguelike/roguelike-initiate-combat.mp4", alt: "Starting a combat encounter" },
+        { type: "video", src: "media/roguelike/roguelike-combat-sequence.mp4", alt: "A combat sequence" },
+        { type: "image", src: "media/roguelike/roguelike-rewards.jpg", alt: "Reward options after a room" }
       ]
     },
     {
@@ -87,9 +89,9 @@ const SITE = {
         { label: "View on GitHub", url: "https://github.com/li-tomecek/Programming3_TermProject_LianaT" }
       ],
       media: [
-        { type: "video", src: "media/spellmasters-gameplay.mp4", alt: "Spell Masters gameplay" },
-        { type: "image", src: "media/spellmasters-01.jpg", alt: "Spell selection screen" },
-        { type: "image", src: "media/spellmasters-02.jpg", alt: "Spell resolution" }
+        { type: "video", src: "media/spellmasters/spellmasters-gameplay.mp4", alt: "Spell Masters gameplay" },
+        { type: "image", src: "media/spellmasters/spellmasters-01.jpg", alt: "Spell selection screen" },
+        { type: "image", src: "media/spellmasters/spellmasters-02.jpg", alt: "Spell resolution" }
       ]
     },
     {
@@ -107,10 +109,10 @@ const SITE = {
         { label: "Full demo video", url: "https://www.youtube.com/watch?v=XYE0egtQ99s" }
       ],
       media: [
-        { type: "video", src: "media/al-carpone-chase.mp4", alt: "Police chase" },
-        { type: "video", src: "media/al-carpone-disguise.mp4", alt: "Using a disguise item" },
-        { type: "image", src: "media/al-carpone-bank.jpg", alt: "The car beside the bank" },
-        { type: "image", src: "media/al-carpone-police.jpg", alt: "A police car encounter" }
+        { type: "video", src: "media/al-carpone/al-carpone-chase.mp4", alt: "Police chase" },
+        { type: "video", src: "media/al-carpone/al-carpone-disguise.mp4", alt: "Using a disguise item" },
+        { type: "image", src: "media/al-carpone/al-carpone-bank.jpg", alt: "The car beside the bank" },
+        { type: "image", src: "media/al-carpone/al-carpone-police.jpg", alt: "A police car encounter" }
       ]
     },
     {
@@ -146,8 +148,8 @@ const SITE = {
       ],
       links: [ { label: "Play on itch.io", url: "https://tomefaire.itch.io/" } ],
       media: [
-        { type: "image", src: "media/jam-hooked.jpg", alt: "Hooked, at night" },
-        { type: "image", src: "media/jam-undertaker.jpg", alt: "The Undertaker" }
+        { type: "image", src: "media/game-jams/jam-hooked.jpg", alt: "Hooked, at night" },
+        { type: "image", src: "media/game-jams/jam-undertaker.jpg", alt: "The Undertaker" }
       ]
     },
     {
@@ -160,10 +162,10 @@ const SITE = {
       ],
       links: [ { label: "Download models", url: "https://drive.google.com/drive/folders/1qJg5ciLfw2Jh3jX_xgKczPxVcO0BrYtf?usp=drive_link" } ],
       media: [
-        { type: "image", src: "media/acolyte-all.jpg", alt: "The Acolyte, all views" },
-        { type: "image", src: "media/acolyte-maya-front.jpg", alt: "Front view in Maya" },
-        { type: "image", src: "media/acolyte-maya-side.jpg", alt: "Side view in Maya" },
-        { type: "image", src: "media/acolyte-textured.jpg", alt: "Textured model" }
+        { type: "image", src: "media/acolyte/acolyte-all.jpg", alt: "The Acolyte, all views" },
+        { type: "image", src: "media/acolyte/acolyte-maya-front.jpg", alt: "Front view in Maya" },
+        { type: "image", src: "media/acolyte/acolyte-maya-side.jpg", alt: "Side view in Maya" },
+        { type: "image", src: "media/acolyte/acolyte-textured.jpg", alt: "Textured model" }
       ]
     },
     {
@@ -175,8 +177,8 @@ const SITE = {
       ],
       links: [],
       media: [
-        { type: "video", src: "media/opengl-curves.mp4", alt: "B-Spline curves" },
-        { type: "video", src: "media/opengl-solar-system.mp4", alt: "Solar system model" }
+        { type: "video", src: "media/opengl/opengl-curves.mp4", alt: "B-Spline curves" },
+        { type: "video", src: "media/opengl/opengl-solar-system.mp4", alt: "Solar system model" }
       ]
     },
     {
@@ -188,7 +190,7 @@ const SITE = {
       ],
       links: [],
       media: [
-        { type: "video", src: "media/blender-chess-animation.mp4", alt: "Chess pawn animation" }
+        { type: "video", src: "media/blender-animation/blender-chess-animation.mp4", alt: "Chess pawn animation" }
       ]
     }
   ]
