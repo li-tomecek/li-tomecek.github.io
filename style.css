@@ -4,9 +4,13 @@
    COLOUR and TYPE: white ground, deep teal (from the old site) for bands, bright teal accent; Space Grotesk + Inter.
    LAYOUT: sticky header, about, projects (featured wide, others in a grid), more work, teal footer. */
 
-/* ---------- Colours: light-dark(light mode, dark mode) ---------- */
+/* ---------- Colours: light-dark(light mode, dark mode) ----------
+   color-scheme below picks the mode:
+     dark        = always dark (current)
+     light       = always light
+     light dark  = follow the visitor's computer setting */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --bg:      light-dark(#ffffff, #0e171b);
   --panel:   light-dark(#f3f7f7, #15232a);
   --ink:     light-dark(#14232a, #e4eef0);
@@ -21,8 +25,7 @@
   --radius: 10px;
   --wrap: 1180px;
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark]  { color-scheme: dark; }
+
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
