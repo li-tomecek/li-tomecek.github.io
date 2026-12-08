@@ -15,7 +15,7 @@
 const SITE = {
 
   name: "Liana Tomecek",
-  role: "Game programmer",
+  role: "Game Programmer",
 
   // Contact links. All of them show in the footer.
   // header: false keeps a link out of the top bar.
