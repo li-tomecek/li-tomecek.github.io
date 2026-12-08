@@ -23,7 +23,7 @@
   --tag-ink: light-dark(#0a4843, #8fe4d9);
   --media-bg:#0b1316;
   --radius: 10px;
-  --wrap: 1280px;   /* max content width (before scaling) */
+  --wrap: 1240px;   /* max content width (before scaling) */
 }
 
 
@@ -39,7 +39,8 @@ h3 { font-size: 22px; }
 p  { margin: 0 0 .9em; max-width: 68ch; }
 a  { color: var(--accent); }
 img, video { display: block; max-width: 100%; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 max(4vw, 16px); }
+/* Content is --wrap wide, with at least 7% margin on each side on smaller screens */
+.wrap { width: min(var(--wrap), 100% - 2 * max(7vw, 16px)); margin-inline: auto; }
 /* Big monitors: scale the whole page up so it fills the screen in proportion */
 @media (min-width: 1700px) { body { zoom: 1.15; } }
 @media (min-width: 2000px) { body { zoom: 1.3; } }
@@ -69,7 +70,8 @@ img, video { display: block; max-width: 100%; }
 }
 
 /* ---------- About ---------- */
-.about { display: grid; grid-template-columns: 240px minmax(0, 1fr) 300px; gap: clamp(24px, 4vw, 56px); align-items: start; }
+/* Photo, text and education sit together; the text column stops at a comfortable reading width */
+.about { display: grid; grid-template-columns: 220px minmax(0, 620px) 280px; justify-content: center; gap: clamp(24px, 3.5vw, 48px); align-items: start; }
 
 .photo {
   width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
@@ -117,9 +119,9 @@ img, video { display: block; max-width: 100%; }
 
 /* ---------- Featured projects ---------- */
 .featured { display: grid; gap: clamp(32px, 5vw, 64px); margin-bottom: clamp(40px, 6vw, 72px); }
-.feature { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 3.5vw, 48px); align-items: center; }
+.feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3.5vw, 48px); align-items: center; }
 /* Every other project puts its media on the right; the wide column moves with it */
-.feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 .feature:nth-child(even) .media { order: 2; }
 /* Subtle divider between featured projects */
 .feature + .feature { position: relative; padding-top: clamp(32px, 5vw, 64px); }
